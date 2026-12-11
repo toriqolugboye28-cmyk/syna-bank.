@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>SYNA Bank | Demo Wallet</title>
+<style>
+:root{--bg:#090909;--panel:#171717;--text:#fff;--muted:#aaa;--gold:#d8ad45;--border:#333;--green:#37c987}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+header{background:#111;border-bottom:1px solid var(--border);padding:18px 5%;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10}
+.logo{color:var(--gold);font-size:24px;font-weight:bold;letter-spacing:2px}
+button,.btn{background:var(--gold);color:#111;border:0;padding:11px 15px;border-radius:8px;font-weight:bold;cursor:pointer}
+.container{width:min(1100px,92%);margin:25px auto}nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+nav button{background:var(--panel);color:var(--text);border:1px solid var(--border);padding:11px 14px}
+nav button.active{background:var(--gold);color:#111}.page{display:none}.page.active{display:block}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:15px;padding:20px;margin-bottom:17px}
+.balance{background:linear-gradient(135deg,#3c2c0d,#17130b);border:1px solid #94732c;padding:27px;border-radius:16px}
+.balance small{color:#f2d27c}.balance h1{font-size:36px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+input,select{width:100%;padding:13px;margin:8px 0 14px;border:1px solid var(--border);border-radius:8px;background:#101010;color:white}
+label{color:var(--muted)}h2,h3{color:var(--gold)}.muted{color:var(--muted)}
+.action{width:100%;padding:14px;border:0;border-radius:8px;background:var(--gold);font-weight:bold}
+.ad{border:2px dashed #8d743b;border-radius:12px;padding:20px;text-align:center;color:#f2d27c;margin:20px 0;background:#15120c}
+.ad strong{display:block;letter-spacing:2px;margin-bottom:8px}
+.transaction{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--border)}
+.positive{color:var(--green)}.negative{color:#ff8585}
+.notice{background:#29220f;border-left:4px solid var(--gold);padding:13px;border-radius:6px;color:#f4dfaa;line-height:1.5}
+footer{border-top:1px solid var(--border);padding:25px 5%;text-align:center;color:var(--muted);margin-top:40px}
+footer a{color:var(--gold)}.hidden{display:none!important}
+body.light{--bg:#f3f3f3;--panel:#fff;--text:#171717;--muted:#555;--border:#ddd}
+body.light input,body.light select{background:white;color:#171717}body.light header{background:white}body.light .ad{background:#fff9e9}
+@media(max-width:600px){header{padding:15px 4%}.logo{font-size:20px}.container{width:94%}nav{display:grid;grid-template-columns:repeat(2,1fr)}nav button{width:100%}.balance h1{font-size:29px}}
+</style>
+</head>
+<body>
+<header><div class="logo">SYNA BANK</div><button onclick="toggleTheme()">☀ / ☾</button></header>
+<div class="container">
+<div class="notice"><strong>DEMO PROJECT:</strong> SYNA Bank is a demonstration wallet, not a licensed bank. Transfers, airtime and data purchases are simulated. Do not enter real banking details or passwords.</div>
+<div id="login" class="card">
+<h2>Welcome to SYNA Bank</h2><p class="muted">Enter the demo PIN to open your wallet.</p>
+<label>Demo PIN</label><input id="pin" type="password" inputmode="numeric" placeholder="Enter demo PIN">
+<button class="action" onclick="login()">Unlock Demo Wallet</button><p class="muted">Initial demo PIN: 1234</p>
+</div>
+<div id="app" class="hidden">
+<nav>
+<button class="active" onclick="showPage('home',this)">Dashboard</button><button onclick="showPage('send',this)">Send Money</button>
+<button onclick="showPage('airtime',this)">Airtime</button><button onclick="showPage('data',this)">Data</button>
+<button onclick="showPage('history',this)">History</button><button onclick="showPage('savings',this)">Savings</button>
+<button onclick="showPage('profile',this)">Profile</button><button onclick="showPage('privacy',this)">Privacy & Ads</button>
+</nav>
+<section id="home" class="page active">
+<div class="balance"><small>DEMO WALLET BALANCE</small><h1 id="balance">₦50,000.00</h1><p>SYNA Bank Demo Account</p></div>
+<div class="ad"><strong>ADVERTISEMENT</strong><p>Website advertising space</p><small>No advertisement is currently being served. No live ad ID is installed.</small></div>
+<div class="grid">
+<div class="card"><h3>Send Money</h3><p class="muted">Try a simulated transfer.</p><button class="action" onclick="go('send')">Open</button></div>
+<div class="card"><h3>Buy Airtime</h3><p class="muted">Try a demo airtime purchase.</p><button class="action" onclick="go('airtime')">Open</button></div>
+<div class="card"><h3>Buy Data</h3><p class="muted">Try a demo data purchase.</p><button class="action" onclick="go('data')">Open</button></div>
+<div class="card"><h3>Savings</h3><p class="muted">Track a savings goal.</p><button class="action" onclick="go('savings')">Open</button></div>
+</div></section>
+<section id="send" class="page"><div class="card"><h2>Send Money</h2><p class="muted">Simulated transfer only; no real payment.</p>
+<label>Recipient name</label><input id="recipient" placeholder="Enter recipient name"><label>Demo amount (₦)</label><input id="sendAmount" type="number" min="1" placeholder="Enter amount">
+<button class="action" onclick="sendMoney()">Continue Demo Transfer</button></div></section>
+<section id="airtime" class="page"><div class="card"><h2>Buy Airtime</h2><label>Network</label><select id="airNetwork"><option>MTN</option><option>Airtel</option><option>Glo</option><option>9mobile</option></select>
+<label>Phone number</label><input id="airPhone" type="tel" placeholder="Phone number"><label>Amount (₦)</label><input id="airAmount" type="number" min="1" placeholder="Amount">
+<button class="action" onclick="buyAirtime()">Simulate Airtime Purchase</button></div></section>
+<section id="data" class="page"><div class="card"><h2>Buy Data</h2><label>Network</label><select id="dataNetwork"><option>MTN</option><option>Airtel</option><option>Glo</option><option>9mobile</option></select>
+<label>Phone number</label><input id="dataPhone" type="tel" placeholder="Phone number"><label>Data plan</label><select id="dataPlan"><option value="500">500MB - ₦500</option><option value="1000">1GB - ₦1,000</option><option value="2000">2GB - ₦2,000</option><option value="5000">5GB - ₦5,000</option></select>
+<button class="action" onclick="buyData()">Simulate Data Purchase</button></div></section>
+<section id="history" class="page"><div class="card"><h2>Transaction History</h2><div id="transactions"><p class="muted">No transactions yet.</p></div></div></section>
+<section id="savings" class="page"><div class="card"><h2>Savings Tracker</h2><p class="muted">This tracker does not move real money.</p>
+<label>Savings goal (₦)</label><input id="goal" type="number" min="1" placeholder="e.g. 100000"><label>Amount saved (₦)</label><input id="saved" type="number" min="0" placeholder="e.g. 10000">
+<button class="action" onclick="updateSavings()">Update Savings Tracker</button><h3 id="savingsResult">Your progress will appear here.</h3></div></section>
+<section id="profile" class="page"><div class="card"><h2>My Profile</h2><p><strong>App name:</strong> SYNA Bank</p><p><strong>Account type:</strong> Demo wallet</p><p><strong>Currency:</strong> Nigerian Naira (₦)</p><p><strong>Payment status:</strong> No real payments enabled</p><button class="action" onclick="logout()">Lock Demo Wallet</button></div></section>
+<section id="privacy" class="page"><div class="card"><h2>Privacy Policy & Advertising</h2><p><strong>Last updated:</strong> December 2026</p>
+<h3>1. About SYNA Bank</h3><p>SYNA Bank is a demonstration wallet project. It is not a licensed financial institution and does not provide real banking services.</p>
+<h3>2. Information entered</h3><p>This demo may use information typed into the app to demonstrate its features. Do not enter real bank account details, card details, passwords or sensitive personal information.</p>
+<h3>3. Data storage</h3><p>This version does not connect to a banking server or payment processor. Demo transactions are held in the current browser session. Closing or refreshing the page may reset them.</p>
+<h3>4. Advertising</h3><p>Advertising spaces are placeholders only. No advertising provider, tracking script or live advertising ID has been installed.</p>
+<h3>5. Cookies and third parties</h3><p>This version does not intentionally install advertising cookies or connect to third-party advertising services.</p>
+<h3>6. Children and young users</h3><p>The publisher should review applicable privacy and advertising requirements before making this app available to the public.</p>
+<h3>7. Security</h3><p>The demo PIN is not secure authentication. Do not use this demo to protect real money or confidential information.</p>
+<h3>8. Contact</h3><p>Publisher contact: [PARENT/GUARDIAN OR PUBLISHER CONTACT EMAIL]</p>
+<div class="notice">This is a draft privacy notice, not a legal review. Before publishing, replace the contact placeholder and update this notice to describe the actual hosting, data collection, advertising and services used.</div>
+<h3>Advertising setup status</h3><p>Website ad ID: Not installed</p><p>Android AdMob SDK: Not installed</p><p>Consent platform: Not configured</p>
+</div></section>
+</div></div>
+<footer><p>© 2026 SYNA Bank Demo. All rights reserved.</p><p>This is not a real bank or payment service.</p><a href="#" onclick="go('privacy');return false;">Privacy Policy</a></footer>
+<script>
+let walletBalance=50000,transactions=[];
+function login(){if(document.getElementById("pin").value==="1234"){document.getElementById("login").classList.add("hidden");document.getElementById("app").classList.remove("hidden");updateBalance()}else alert("Incorrect demo PIN. Try 1234.")}
+function logout(){document.getElementById("app").classList.add("hidden");document.getElementById("login").classList.remove("hidden");document.getElementById("pin").value=""}
+function toggleTheme(){document.body.classList.toggle("light")}
+function showPage(page,button){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));document.getElementById(page).classList.add("active");document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));if(button)button.classList.add("active")}
+function go(page){showPage(page,null);document.querySelectorAll("nav button").forEach(b=>{if(b.getAttribute("onclick").includes("'"+page+"'"))b.classList.add("active")})}
+function updateBalance(){document.getElementById("balance").textContent="₦"+walletBalance.toLocaleString("en-NG",{minimumFractionDigits:2,maximumFractionDigits:2})}
+function addTransaction(title,amount,type){transactions.unshift({title,amount,type,date:new Date().toLocaleString()});updateHistory()}
+function escapeHTML(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]))}
+function updateHistory(){let a=document.getElementById("transactions");a.innerHTML=transactions.length?transactions.map(t=>`<div class="transaction"><div><strong>${escapeHTML(t.title)}</strong><br><small class="muted">${escapeHTML(t.date)}</small></div><strong class="${t.type==="credit"?"positive":"negative"}">${t.type==="credit"?"+":"-"}₦${t.amount.toLocaleString("en-NG")}</strong></div>`).join(""):'<p class="muted">No transactions yet.</p>'}
+function sendMoney(){let n=document.getElementById("recipient").value.trim(),a=Number(document.getElementById("sendAmount").value);if(!n||!Number.isFinite(a)||a<=0)return alert("Enter a recipient name and valid amount.");if(a>walletBalance)return alert("Insufficient demo balance.");walletBalance-=a;addTransaction("Demo transfer to "+n,a,"debit");updateBalance();alert("Demo transfer completed. No real money was sent.");document.getElementById("recipient").value="";document.getElementById("sendAmount").value=""}
+function buyAirtime(){let net=document.getElementById("airNetwork").value,p=document.getElementById("airPhone").value.trim(),a=Number(document.getElementById("airAmount").value);if(!p||!Number.isFinite(a)||a<=0)return alert("Enter a phone number and valid amount.");if(a>walletBalance)return alert("Insufficient demo balance.");walletBalance-=a;addTransaction(net+" demo airtime: "+p,a,"debit");updateBalance();alert("Demo airtime purchase completed. No airtime was delivered.")}
+function buyData(){let net=document.getElementById("dataNetwork").value,p=document.getElementById("dataPhone").value.trim(),a=Number(document.getElementById("dataPlan").value);if(!p)return alert("Enter a phone number.");if(a>walletBalance)return alert("Insufficient demo balance.");walletBalance-=a;addTransaction(net+" demo data: "+p,a,"debit");updateBalance();alert("Demo data purchase completed. No data was delivered.")}
+function updateSavings(){let g=Number(document.getElementById("goal").value),s=Number(document.getElementById("saved").value);if(!Number.isFinite(g)||!Number.isFinite(s)||g<=0||s<0)return alert("Enter a valid savings goal and saved amount.");let p=Math.min(s/g*100,100);document.getElementById("savingsResult").textContent="₦"+s.toLocaleString("en-NG")+" saved — "+p.toFixed(1)+"% of your goal."}
+</script>
+</body></html>
